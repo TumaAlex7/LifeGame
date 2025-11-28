@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lifegame="using:LifeGame"
+        xmlns:sys="using:System"
+        xmlns:converters="using:LifeGame.Avalonia.Converters"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LifeGame.Avalonia.FavoritesWindow"
+        x:CompileBindings="False"
+        Title="Favorites patterns">
+    <Window.Resources>
+        <converters:KeyToPatternConverter x:Key="KeyToPatternConverter" />
+        <converters:PatternToColorConverter x:Key="PatternToColorConverter" />
+        
+        <DataTemplate x:Key="KeyTemplate" DataType="sys:Int32">
+            <Rectangle Width="8" Height="8"
+                      Margin="0">
+                <Rectangle.DataContext>
+                    <Binding Path="." Converter="{StaticResource KeyToPatternConverter}" ConverterParameter="{StaticResource Patterns}" />
+                </Rectangle.DataContext>
+                <Rectangle.Fill>
+                    <Binding Path="." Converter="{StaticResource PatternToColorConverter}" />
+                </Rectangle.Fill>
+                <Rectangle.Stroke>
+                    <SolidColorBrush Color="DarkGray" />
+                </Rectangle.Stroke>
+                <Rectangle.StrokeThickness>0.5</Rectangle.StrokeThickness>
+                <ToolTip.Tip>
+                    <StackPanel>
+                        <TextBlock FontWeight="Bold" Text="{Binding Name}" />
+                        <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ToolTip.Tip>
+            </Rectangle>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" 
+                   HorizontalAlignment="Center" Margin="0,10">
+            <Button Name="ToggleScannerButton" Width="150" Height="40" 
+                   Content="Disable Scanner" Click="ToggleScannerButton_Click"
+                   HorizontalContentAlignment="Center" FontSize="16"/>
+        </StackPanel>
+        
+        <ItemsControl ItemsSource="{Binding PatternMatchesFlat}" ItemTemplate="{StaticResource KeyTemplate}"
+                VerticalAlignment="Center" HorizontalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="{Binding DataContext.Height, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                 Columns="{Binding DataContext.Width, RelativeSource={RelativeSource AncestorType=Window}}"
+                                 HorizontalAlignment="Left" VerticalAlignment="Top" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+    </DockPanel>
+</Window>

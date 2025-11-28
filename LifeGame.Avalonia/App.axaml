@@ -1,0 +1,25 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:LifeGame.Avalonia.Controls"
+             xmlns:lifegame="clr-namespace:LifeGame;assembly=LifeGame"
+             x:Class="LifeGame.Avalonia.App"
+             RequestedThemeVariant="Dark">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+
+    <Application.Resources>
+            <ResourceDictionary>
+                <DataTemplate x:Key="BitMatrixTemplate" DataType="lifegame:BitMatrix">
+                    <controls:BitMatrixView Matrix="{Binding}" 
+                                            CellSize="8"
+                                            AliveColor="White"
+                                            DeadColor="Black"
+                                            GridColor="DarkGray"
+                                            ShowGrid="True" />
+                </DataTemplate>
+            </ResourceDictionary>
+    </Application.Resources>
+</Application>

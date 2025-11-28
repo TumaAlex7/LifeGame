@@ -1,0 +1,31 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# C# files
+*.cs text diff=csharp
+
+# XAML files
+*.xaml text
+*.axaml text
+
+# Project files
+*.csproj text
+*.sln text
+
+# Markdown
+*.md text
+
+# Scripts
+*.sh text eol=lf
+
+# RLE pattern files
+*.rle text
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+
