@@ -1,0 +1,29 @@
+@startuml ApplicationLifecycle
+
+[*] --> Setup : Запуск приложения
+
+Setup --> Running : Start clicked
+
+state Running {
+    [*] --> SimulationActive
+    
+    state SimulationActive {
+        [*] --> Computing
+        Computing --> Updating : Turn complete
+        Updating --> Notifying : Cells updated
+        Notifying --> Computing : TurnFinished event
+        
+        Computing : Применение правил\nConway's Game of Life
+    }
+    
+    SimulationActive --> Paused : Pause clicked
+    Paused --> SimulationActive : Resume clicked
+    
+    state Paused {
+        [*] --> Idle
+        Idle : Ожидание возобновления\n(Thread.Sleep 100ms)
+    }
+}
+
+@enduml
+

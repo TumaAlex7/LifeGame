@@ -1,0 +1,53 @@
+@startuml BitMatrixTransformations
+
+[*] --> Original : BitMatrix created
+
+state Original {
+    [*] --> Stored
+}
+
+Original --> Rotated90 : Rotate90()
+Original --> Flipped : Flip()
+Original --> AllSymmetries : GetAllSymmetries()
+
+state Rotated90 {
+    [*] --> R1
+    R1 : 90°
+    R1 --> R2 : Rotate90()
+    R2 : 180°
+    R2 --> R3 : Rotate90()
+    R3 : 270°
+    R3 --> Original : Rotate90()
+}
+
+state Flipped {
+    [*] --> F1
+    F1 : Horizontal flip
+}
+
+state AllSymmetries {
+    [*] --> S0
+    S0 : Original
+    S0 --> S1
+    S1 : Rotate 90°
+    S1 --> S2
+    S2 : Rotate 180°
+    S2 --> S3
+    S3 : Rotate 270°
+    S3 --> S4
+    S4 : Flip
+    S4 --> S5
+    S5 : Flip + Rotate 90°
+    S5 --> S6
+    S6 : Flip + Rotate 180°
+    S6 --> S7
+    S7 : Flip + Rotate 270°
+    
+    note right of S7
+        8 уникальных симметрий
+        для сопоставления паттернов
+    end note
+}
+
+@enduml
+

@@ -1,0 +1,42 @@
+@startuml ScannerStates
+
+[*] --> Initialized : Scanner created
+
+state Initialized {
+    [*] --> LoadingPatterns
+    LoadingPatterns --> CachingSymmetries : Patterns loaded
+    CachingSymmetries --> Ready : Symmetries cached
+    
+    CachingSymmetries : Предвычисление всех\nсимметрий паттернов
+}
+
+Ready --> Enabled : Default state
+
+state Enabled {
+    [*] --> Listening
+    Listening --> Scanning : TurnFinished event
+    
+    state Scanning {
+        [*] --> BuildingComponents
+        BuildingComponents --> MatchingPatterns : Components found
+        MatchingPatterns --> UpdatingMatches : Patterns identified
+        UpdatingMatches --> NotifyingUI : Matches updated
+        
+        BuildingComponents : BFS для поиска\nсвязных областей
+    }
+    
+    Scanning --> Listening : Scan complete
+}
+
+Enabled --> Disabled : Disable Scanner clicked
+Disabled --> Enabled : Enable Scanner clicked
+
+state Disabled {
+    [*] --> Ignoring
+    Ignoring : TurnFinished events игнорируются
+}
+
+Enabled --> Scanning : Manual trigger on enable
+
+@enduml
+

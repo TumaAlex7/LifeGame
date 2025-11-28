@@ -1,0 +1,50 @@
+@startuml PatternDetection
+
+participant "Scanner" as S
+participant "BitMatrix" as BM
+participant "RlePattern" as RP
+
+S -> S: Scan(cells)
+activate S
+
+loop Для каждой клетки (x, y)
+    alt Клетка живая и не посещена
+        S -> S: BuildComponent(x, y)
+        activate S #lightblue
+        note right: BFS по 8 соседям
+        S --> S: BitMatrix component
+        deactivate S
+        
+        S -> S: FindPattern(component)
+        activate S #lightyellow
+        
+        loop Для каждого паттерна
+            S -> RP: Matches(component)
+            activate RP
+            
+            loop Для каждой симметрии в кэше
+                RP -> BM: Equals(component)
+                alt Совпадение найдено
+                    BM --> RP: true
+                    RP --> S: true
+                    S --> S: return patternIndex
+                end
+            end
+            
+            deactivate RP
+        end
+        
+        deactivate S
+        
+        alt Паттерн найден
+            S -> S: Записать в PatternMatches
+            note right: Помечаем все клетки\nнайденного паттерна
+        end
+    end
+end
+
+S -> S: PropertyChanged(PatternMatchesFlat)
+deactivate S
+
+@enduml
+

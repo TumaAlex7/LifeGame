@@ -1,0 +1,36 @@
+@startuml StateControl
+
+actor User
+participant "MainWindow" as MW
+participant "Terrain" as T
+participant "FavoritesWindow" as FW
+participant "Scanner" as S
+
+== Пауза симуляции ==
+User -> MW: Нажимает Pause
+MW -> T: ToggleSimulation()
+T -> T: IsRunning = false
+T -> MW: PropertyChanged
+MW -> MW: Обновить текст кнопки
+
+== Отключение сканера ==
+User -> FW: Нажимает Disable Scanner
+FW -> S: ToggleScanning()
+S -> S: IsEnabled = false
+S -> FW: PropertyChanged
+FW -> FW: Обновить текст кнопки
+
+== Включение сканера (с немедленным сканом) ==
+User -> FW: Нажимает Enable Scanner
+FW -> S: ToggleScanning()
+activate S
+S -> S: IsEnabled = true
+S -> T: GetCells()
+T --> S: current cells
+S -> S: Scan(cells)
+S -> FW: PropertyChanged
+deactivate S
+FW -> FW: Обновить UI
+
+@enduml
+

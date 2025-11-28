@@ -1,0 +1,43 @@
+@startuml TerrainScannerInteraction
+
+state "Terrain State" as TS {
+    state "Running" as TR
+    state "Paused" as TP
+}
+
+state "Scanner State" as SS {
+    state "Enabled" as SE
+    state "Disabled" as SD
+}
+
+state Combined {
+    state "Running + Enabled" as RE {
+        RE : Нормальный режим:\n- Симуляция активна\n- Сканирование на каждом ходу
+    }
+    
+    state "Running + Disabled" as RD {
+        RD : Только симуляция:\n- Игра продолжается\n- Паттерны не ищутся
+    }
+    
+    state "Paused + Enabled" as PE {
+        PE : Анализ без изменений:\n- Игра на паузе\n- Сканер готов к работе\n- Ручное сканирование доступно
+    }
+    
+    state "Paused + Disabled" as PD {
+        PD : Полная остановка:\n- Игра на паузе\n- Сканирование отключено
+    }
+}
+
+[*] --> TS
+[*] --> SS
+
+TS --> Combined
+SS --> Combined
+
+note right of Combined
+    Четыре возможных комбинации
+    состояний системы
+end note
+
+@enduml
+

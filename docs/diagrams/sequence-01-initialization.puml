@@ -1,0 +1,37 @@
+@startuml Initialization
+
+actor User
+participant "MainWindow" as MW
+participant "Terrain" as T
+participant "Scanner" as S
+participant "FavoritesWindow" as FW
+participant "RlePattern" as RP
+
+User -> MW: Вводит Width/Height
+User -> MW: Нажимает Start
+
+activate MW
+MW -> T: new Terrain(width, height)
+activate T
+T -> T: Randomize cells
+T --> MW: terrain
+deactivate T
+
+MW -> S: new Scanner(terrain)
+activate S
+S -> RP: LoadPatterns()
+RP --> S: List<RlePattern>
+S -> T: Subscribe to TurnFinished
+deactivate S
+
+MW -> FW: new FavoritesWindow(terrain)
+activate FW
+FW -> S: Initial Scan(cells)
+S --> FW: PatternMatches
+deactivate FW
+
+MW -> T: Task.Run(SimulationLoop)
+deactivate MW
+
+@enduml
+

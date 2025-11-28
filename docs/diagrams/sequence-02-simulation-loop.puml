@@ -1,0 +1,34 @@
+@startuml SimulationLoop
+
+participant "Terrain" as T
+participant "BitMatrix" as BM
+participant "Scanner" as S
+participant "FavoritesWindow" as FW
+
+loop Каждую секунду
+    group IsRunning == true
+        T -> T: Turn()
+        activate T
+        T -> BM: Turn(cells)
+        BM --> T: newCells
+        T -> T: PropertyChanged(Cells)
+        T -> S: TurnFinished event
+        deactivate T
+    end
+    
+    group IsEnabled == true
+        S -> S: Scan(cells)
+        activate S
+        note right: BFS для компонент\nFindPattern для каждой
+        S -> S: BFS для компонент
+        S -> S: FindPattern для каждой
+        S -> S: PropertyChanged(PatternMatchesFlat)
+        deactivate S
+        S -> FW: Update UI
+    end
+    
+    T -> T: Thread.Sleep(1000)
+end
+
+@enduml
+

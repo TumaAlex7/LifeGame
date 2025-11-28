@@ -1,143 +1,16 @@
 # Диаграмма классов
 
-> **Примечание**: Для корректного отображения используйте [PlantUML онлайн](http://www.plantuml.com/plantuml/uml/) или плагин PlantUML для вашей IDE.
+> **Файл диаграммы**: [class-diagram.puml](./class-diagram.puml)
 
-```plantuml
-@startuml LifeGame Class Diagram
+## Просмотр
 
-skinparam classAttributeIconSize 0
-skinparam shadowing false
+### Онлайн
+Откройте [class-diagram.puml](./class-diagram.puml) и вставьте содержимое на [PlantUML Online](http://www.plantuml.com/plantuml/uml/)
 
-' ========== Interfaces ==========
-interface INotifyPropertyChanged {
-    +{event} PropertyChanged
-}
-
-' ========== Core Data Structures ==========
-class BitMatrix {
-    +Height : int
-    +Width : int
-    +Bits : BitArray
-    +this[x:int, y:int] : bool
-    --
-    +Clone() : BitMatrix
-    +Rotate90() : BitMatrix
-    +Flip() : BitMatrix
-    +GetAllSymmetries() : IEnumerable<BitMatrix>
-    +Equals(other:BitMatrix) : bool
-    +IsEqual(other:BitMatrix) : bool
-    +TryGet(x:int, y:int) : bool
-}
-
-class DynamicBitMatrix {
-    -_matrix : BitMatrix
-    --
-    +Height : int
-    +Width : int
-    +Matrix : BitMatrix
-    --
-    +Insert(x:int, y:int, value:bool)
-    +InsertRow(row:BitArray, index:int)
-    +InsertColumn(column:BitArray, index:int)
-    +Trim()
-}
-
-' ========== Game Logic ==========
-class Terrain {
-    +Width : int
-    +Height : int
-    +Cells : BitMatrix
-    +IsRunning : bool
-    +{event} TurnFinished
-    --
-    +Turn()
-    +SimulationLoop()
-    +ToggleSimulation()
-    -{static} CountAliveNeighbors(cells:BitMatrix, x:int, y:int) : int
-    +{static} Turn(cells:BitMatrix) : BitMatrix
-}
-
-' ========== Pattern Recognition ==========
-class RlePattern {
-    +Name : string
-    +Description : string
-    +States : List<BitMatrix>
-    -_allSymmetries : List<BitMatrix>
-    --
-    +{static} Parse(rle:string) : RlePattern
-    +Matches(cells:BitMatrix) : bool
-    -{static} GetAllStates(state:BitMatrix) : IEnumerable<BitMatrix>
-}
-
-class Scanner {
-    +Height : int
-    +Width : int
-    +Patterns : List<RlePattern>
-    +PatternMatches : int[,]
-    +PatternMatchesFlat : IEnumerable<int>
-    +IsEnabled : bool
-    -_terrain : Terrain
-    --
-    +Scan(cells:BitMatrix)
-    +ToggleScanning()
-    -FindPattern(cells:BitMatrix) : int
-    -LoadPatterns()
-}
-
-' ========== UI Layer ==========
-class MainWindow <<Avalonia.Window>> {
-    -_terrain : Terrain
-    --
-    +StartButton_Click()
-    +ToggleButton_Click()
-}
-
-class FavoritesWindow <<Avalonia.Window>> {
-    -_scanner : Scanner
-    --
-    +ToggleScannerButton_Click()
-}
-
-' ========== Relationships ==========
-
-' Interfaces
-BitMatrix ..|> INotifyPropertyChanged
-Terrain ..|> INotifyPropertyChanged
-Scanner ..|> INotifyPropertyChanged
-
-' Composition & Aggregation
-DynamicBitMatrix o-- BitMatrix : wraps
-Terrain *-- BitMatrix : manages
-RlePattern *-- "many" BitMatrix : states
-Scanner o-- Terrain : observes
-Scanner o-- "many" RlePattern : patterns
-
-' Dependencies
-Scanner ..> BitMatrix : analyzes
-Terrain ..> BitMatrix : uses
-MainWindow ..> Terrain : controls
-FavoritesWindow ..> Scanner : displays
-
-' Notes
-note right of Scanner
-    Observer pattern:
-    Подписывается на TurnFinished
-    для автоматического сканирования
-end note
-
-note right of RlePattern
-    Кэширует все симметрии
-    при загрузке для быстрого
-    сопоставления
-end note
-
-note bottom of BitMatrix
-    Эффективное хранение через BitArray:
-    8× экономия памяти
-end note
-
-@enduml
-```
+### VS Code
+1. Установите расширение [PlantUML by jebbs](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml)
+2. Откройте `class-diagram.puml`
+3. Нажмите `Alt+D` для предпросмотра
 
 ## Описание классов
 
@@ -180,3 +53,12 @@ end note
 - Управление сканером
 - Подсказки с описанием паттернов
 
+## Легенда UML отношений
+
+| Обозначение | Тип отношения | Описание |
+|-------------|---------------|----------|
+| `--|>` | Реализация | Класс реализует интерфейс (пунктирная стрелка) |
+| `*--` | Композиция | Строгое владение, жизненный цикл связан |
+| `o--` | Агрегация | Слабое владение, независимые жизненные циклы |
+| `-->` | Ассоциация | Класс знает о другом классе |
+| `..>` | Зависимость | Класс использует другой класс |
