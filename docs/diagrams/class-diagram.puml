@@ -109,8 +109,11 @@ Scanner o-- "many" RlePattern : patterns
 
 ' Dependencies
 Scanner ..> BitMatrix : analyzes
-Terrain ..> BitMatrix : uses
+RlePattern ..> DynamicBitMatrix : uses
+RlePattern ..> Terrain : uses static Turn()
 MainWindow ..> Terrain : controls
+MainWindow ..> FavoritesWindow : creates
+FavoritesWindow ..> Terrain : uses
 FavoritesWindow ..> Scanner : displays
 
 ' Notes
